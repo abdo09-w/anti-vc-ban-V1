@@ -1,4 +1,8 @@
--- إنشاء واجهة بسيطة تناسب شاشة الهاتف
+-- حذف السكربت القديم يلا كان باقي معلق
+if game:GetService("CoreGui"):FindFirstChild("AntiVCDelta") then
+    game:GetService("CoreGui").AntiVCDelta:Destroy()
+end
+
 local ScreenGui = Instance.new("ScreenGui")
 local ToggleButton = Instance.new("TextButton")
 local UICorner = Instance.new("UICorner")
@@ -7,45 +11,47 @@ ScreenGui.Parent = game:GetService("CoreGui")
 ScreenGui.Name = "AntiVCDelta"
 
 ToggleButton.Parent = ScreenGui
-ToggleButton.Size = UDim2.new(0, 130, 0, 40)
-ToggleButton.Position = UDim2.new(0.1, 0, 0.2, 0) -- كيجي ف الجنب باش ما يخسرش ليك اللعب
-ToggleButton.BackgroundColor3 = Color3.fromRGB(220, 53, 69) -- أحمر (معطل)
+ToggleButton.Size = UDim2.new(0, 140, 0, 45)
+ToggleButton.Position = UDim2.new(0.1, 0, 0.3, 0)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(220, 53, 69) -- أحمر فالبداية
 ToggleButton.Text = "Anti-VC: OFF"
 ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 ToggleButton.Font = Enum.Font.SourceSansBold
 ToggleButton.TextSize = 16
 ToggleButton.Active = true
-ToggleButton.Draggable = true -- تقدر تحرك الزر بصباعك فين ما بغيتي ف الشاشة
+ToggleButton.Draggable = true 
 
-local UICorner = Instance.new("UICorner")
 UICorner.Radius = UDim.new(0, 8)
 UICorner.Parent = ToggleButton
 
 local isProtected = false
 local VoiceChatService = game:GetService("VoiceChatService")
 
--- وظيفة تشغيل وإطفاء الحماية
-ToggleButton.MouseButton1Click:Connect(function()
+-- كليك يشتغل 100%
+ToggleButton.Activated:Connect(function()
     isProtected = not isProtected
     
     if isProtected then
-        ToggleButton.BackgroundColor3 = Color3.fromRGB(40, 167, 69) -- أخضر (مفعل)
+        -- تغيير الشكل فوراً بدون انتظار الكود
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(40, 167, 69) -- كيرجع أخضر
         ToggleButton.Text = "Anti-VC: ON"
         
-        -- كود الحماية: كيبلوكِ إرسال الصوت للسيرفر تماماً
+        -- تشغيل الحماية ف الخلفية
         task.spawn(function()
             while isProtected do
                 pcall(function()
+                    -- الطريقة 1: تبليك المايك
                     if VoiceChatService then
                         VoiceChatService.LocalPlayerMicEnabled = false
                     end
                 end)
-                task.wait(0.5) -- كيعاود يتأكد كل نص ثانية باش المايك ما يتفتحش غفلة
+                task.wait(0.5)
             end
         end)
-        
     else
-        ToggleButton.BackgroundColor3 = Color3.fromRGB(220, 53, 69) -- أحمر
+        -- إطفاء الحماية
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(220, 53, 69) -- كيرجع أحمر
         ToggleButton.Text = "Anti-VC: OFF"
     end
 end)
+
